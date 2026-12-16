@@ -1,0 +1,7 @@
+<h1>Olá, {{nome}}</h1>
+<p>Você está logado como <strong>{{papel}}</strong>. Escolha uma área:</p>
+<div class="pure-g">
+  {{#each atalhos}}
+  <div class="pure-u-1 pure-u-sm-1-2 pure-u-md-1-3"><a class="atalho" href="{{href}}">{{texto}}</a></div>
+  {{/each}}
+</div>

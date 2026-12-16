@@ -1,0 +1,12 @@
+<section class="cartao estreito">
+  <h1>Entrar</h1>
+  {{#if erro}}<div class="erro">{{erro}}</div>{{/if}}
+  <form class="pure-form pure-form-stacked" method="post" action="/login">
+    <label for="cpf">CPF</label>
+    <input id="cpf" name="cpf" value="{{cpf}}" inputmode="numeric" required autofocus>
+    <label for="senha">Senha</label>
+    <input id="senha" name="senha" type="password" required>
+    <button class="pure-button pure-button-primary" type="submit">Entrar</button>
+  </form>
+  <p>Ainda não tem conta? <a href="/registrar">Criar conta</a></p>
+</section>

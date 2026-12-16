@@ -1,0 +1,26 @@
+<header class="topbar">
+  <div class="pure-menu pure-menu-horizontal">
+    <a href="/" class="pure-menu-heading pure-menu-link brand">SuperOnline</a>
+    {{#if usuario}}
+    <ul class="pure-menu-list">
+      {{#each menu.itens}}
+      <li class="pure-menu-item"><a class="pure-menu-link" href="{{href}}">{{texto}}</a></li>
+      {{/each}}
+      {{#if menu.gestao.length}}
+      <li class="pure-menu-item pure-menu-has-children pure-menu-allow-hover">
+        <a href="#" class="pure-menu-link">Gestão</a>
+        <ul class="pure-menu-children">
+          {{#each menu.gestao}}
+          <li class="pure-menu-item"><a class="pure-menu-link" href="{{href}}">{{texto}}</a></li>
+          {{/each}}
+        </ul>
+      </li>
+      {{/if}}
+    </ul>
+    <form class="logout" method="post" action="/logout">
+      <span class="quem">{{usuario.nome}} ({{usuario.papel}})</span>
+      <button class="pure-button" type="submit">Sair</button>
+    </form>
+    {{/if}}
+  </div>
+</header>

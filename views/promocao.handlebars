@@ -1,0 +1,35 @@
+<h1>{{ev.nome}}</h1>
+<p>{{ev.data}} — <strong>{{ev.desconto}}% de desconto</strong>{{#if ev.exclusivo}} (evento exclusivo){{/if}}</p>
+
+{{#if semParceria}}
+  <section class="cartao estreito">
+    <p>Este evento é exclusivo para clientes parceiros. Procure um atendente para se tornar parceiro.</p>
+  </section>
+{{/if}}
+
+{{#if pedirSenha}}
+  <section class="cartao estreito">
+    {{#if erro}}<div class="erro">{{erro}}</div>{{/if}}
+    <form class="pure-form pure-form-stacked" method="post" action="/promocoes/{{ev.id}}/acesso">
+      <label for="senhaEvento">Senha única de parceiro</label>
+      <input id="senhaEvento" name="senhaEvento" type="password" required autofocus>
+      <button class="pure-button pure-button-primary" type="submit">Acessar evento</button>
+    </form>
+  </section>
+{{/if}}
+
+{{#if semProdutos}}<p class="vazio">Este evento ainda não tem produtos.</p>{{/if}}
+
+{{#if mostrarItens}}
+<div class="tabela-wrap">
+  <table class="pure-table pure-table-horizontal pure-table-striped">
+    <thead><tr><th>Categoria</th><th>Produto</th><th>Marca</th><th>De</th><th>Por</th></tr></thead>
+    <tbody>
+      {{#each itens}}
+      <tr><td>{{tipo}}</td><td>{{nome}}</td><td>{{marca}}</td><td><s>{{original}}</s></td><td><strong>{{final}}</strong></td></tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>
+{{/if}}
+<p><a href="/promocoes">← Todas as promoções</a></p>

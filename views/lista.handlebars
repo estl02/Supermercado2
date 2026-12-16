@@ -1,0 +1,37 @@
+<div class="cabecalho">
+  <h1>{{plural}}</h1>
+  {{#if podeCriar}}<a class="pure-button pure-button-primary" href="/{{slug}}/novo">Novo {{singular}}</a>{{/if}}
+</div>
+{{#if semRegistros}}
+  <p class="vazio">Nenhum registro ainda.{{#if podeCriar}} Use o botão acima para cadastrar.{{/if}}</p>
+{{else}}
+<div class="tabela-wrap">
+  <table class="pure-table pure-table-horizontal pure-table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        {{#each colunas}}<th>{{label}}</th>{{/each}}
+        {{#each extrasCab}}<th>{{label}}</th>{{/each}}
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each linhas}}
+      <tr>
+        <td>{{id}}</td>
+        {{#each celulas}}<td>{{this}}</td>{{/each}}
+        {{#each extras}}<td>{{this}}</td>{{/each}}
+        <td class="acoes">
+          {{#if urlEditar}}<a class="pure-button" href="{{urlEditar}}">Editar</a>{{/if}}
+          {{#if urlExcluir}}
+          <form method="post" action="{{urlExcluir}}" data-confirmar="Excluir este registro?">
+            <button class="pure-button perigo" type="submit">Excluir</button>
+          </form>
+          {{/if}}
+        </td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>
+{{/if}}

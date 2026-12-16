@@ -1,0 +1,33 @@
+<h1>{{titulo}}</h1>
+{{#if erros.length}}<div class="erro"><ul>{{#each erros}}<li>{{this}}</li>{{/each}}</ul></div>{{/if}}
+<form class="pure-form pure-form-stacked cartao" method="post" action="{{acao}}">
+  {{#each campos}}
+  <div class="campo">
+    {{#if ehCheckbox}}
+      <label class="pure-checkbox"><input type="checkbox" name="{{name}}" {{#if marcado}}checked{{/if}}> {{label}}</label>
+    {{else}}
+      <label for="{{name}}">{{label}}{{#if obrigatorio}} *{{/if}}</label>
+      {{#if ehSelect}}
+        <select id="{{name}}" name="{{name}}" {{#if obrigatorio}}required{{/if}}>
+          <option value="">Selecione…</option>
+          {{#each opcoes}}<option value="{{value}}" {{#if selecionado}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      {{else if ehMultiplo}}
+        <select id="{{name}}" name="{{name}}" multiple size="6">
+          {{#each opcoes}}<option value="{{value}}" {{#if selecionado}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        <span class="ajuda">Segure Ctrl (ou Cmd) para marcar vários.</span>
+      {{else}}
+        <input id="{{name}}" name="{{name}}" type="{{tipo}}" value="{{valor}}"
+          {{#if step}}step="{{step}}"{{/if}} {{#if min}}min="{{min}}"{{/if}} {{#if max}}max="{{max}}"{{/if}}
+          {{#if obrigatorio}}required{{/if}}>
+      {{/if}}
+      {{#if ajuda}}<span class="ajuda">{{ajuda}}</span>{{/if}}
+    {{/if}}
+  </div>
+  {{/each}}
+  <div class="botoes">
+    <button class="pure-button pure-button-primary" type="submit">Salvar</button>
+    <a class="pure-button" href="/{{slug}}">Cancelar</a>
+  </div>
+</form>

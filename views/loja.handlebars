@@ -1,0 +1,22 @@
+<h1>Loja</h1>
+<p>Produtos disponíveis (em estoque e dentro da validade).</p>
+{{#each grupos}}
+  <h2>{{titulo}}</h2>
+  {{#if semItens}}
+    <p class="vazio">Nada disponível nesta categoria.</p>
+  {{else}}
+  <div class="tabela-wrap">
+    <table class="pure-table pure-table-horizontal pure-table-striped">
+      <thead><tr><th>Produto</th><th>Marca</th><th>Detalhe</th><th>Validade</th><th>Preço</th><th></th></tr></thead>
+      <tbody>
+        {{#each itens}}
+        <tr>
+          <td>{{nome}}</td><td>{{marca}}</td><td>{{detalhe}}</td><td>{{validade}}</td><td>{{preco}}</td>
+          <td><form method="post" action="{{urlAdicionar}}"><button class="pure-button pure-button-primary" type="submit">Adicionar ao carrinho</button></form></td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+  {{/if}}
+{{/each}}

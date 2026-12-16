@@ -1,0 +1,14 @@
+<section class="cartao estreito">
+  <h1>Criar conta</h1>
+  {{#if erros.length}}<div class="erro"><ul>{{#each erros}}<li>{{this}}</li>{{/each}}</ul></div>{{/if}}
+  <form class="pure-form pure-form-stacked" method="post" action="/registrar">
+    <label for="nome">Nome</label><input id="nome" name="nome" value="{{v.nome}}" required>
+    <label for="telefone">Telefone</label><input id="telefone" name="telefone" value="{{v.telefone}}" required>
+    <label for="cpf">CPF (11 dígitos)</label><input id="cpf" name="cpf" value="{{v.cpf}}" inputmode="numeric" required>
+    <label for="endereco">Endereço</label><input id="endereco" name="endereco" value="{{v.endereco}}" required>
+    <label for="cartaoLoja">Nº do cartão da loja (16 dígitos)</label><input id="cartaoLoja" name="cartaoLoja" value="{{v.cartaoLoja}}" inputmode="numeric" required>
+    <label for="senha">Senha (mín. 6 caracteres)</label><input id="senha" name="senha" type="password" required>
+    <button class="pure-button pure-button-primary" type="submit">Criar conta</button>
+  </form>
+  <p>Já tem conta? <a href="/login">Entrar</a></p>
+</section>

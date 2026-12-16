@@ -1,0 +1,20 @@
+<h1>Meu carrinho <small>#{{numero}}</small></h1>
+{{#if vazio}}
+  <p class="vazio">Seu carrinho está vazio. <a href="/loja">Ir para a loja</a></p>
+{{else}}
+<div class="tabela-wrap">
+  <table class="pure-table pure-table-horizontal pure-table-striped">
+    <thead><tr><th>Produto</th><th>Marca</th><th>Detalhe</th><th>Preço</th><th></th></tr></thead>
+    <tbody>
+      {{#each itens}}
+      <tr>
+        <td>{{nome}}</td><td>{{marca}}</td><td>{{info}}</td><td>{{preco}}</td>
+        <td><form method="post" action="{{urlRemover}}"><button class="pure-button perigo" type="submit">Remover</button></form></td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>
+<p class="total">Total: <strong>{{total}}</strong></p>
+<p class="ajuda">Descontos de eventos aparecem na página de cada promoção.</p>
+{{/if}}

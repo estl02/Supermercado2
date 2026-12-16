@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{#if titulo}}{{titulo}} · {{/if}}SuperOnline</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/grids-responsive-min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+{{> cabecalho}}
+<main class="conteudo">
+  {{#if msg}}<p class="aviso">{{msg}}</p>{{/if}}
+  {{{body}}}
+</main>
+<script src="/js/app.js"></script>
+</body>
+</html>

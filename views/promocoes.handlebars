@@ -1,0 +1,13 @@
+<h1>Promoções</h1>
+{{#if semEventos}}<p class="vazio">Nenhum evento cadastrado.</p>{{/if}}
+<div class="pure-g">
+  {{#each eventos}}
+  <div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-3">
+    <a class="evento {{#if exclusivo}}vip{{/if}}" href="/promocoes/{{id}}">
+      <strong>{{nome}}</strong>
+      <span>{{data}} · {{desconto}}% de desconto</span>
+      {{#if exclusivo}}<em>Exclusivo para clientes parceiros</em>{{/if}}
+    </a>
+  </div>
+  {{/each}}
+</div>
